@@ -36,7 +36,7 @@ for(const label of new Set(['全部',...games.map(x=>x.genre)])){
 function refresh(){limit=20;render()}
 function render(){
  const words=$('input').value.trim().toLowerCase().split(/\s+/)
- const result=games.filter(g=>(!saved||favs.has(g.id))&&(genre==='全部'||g.genre===genre)&&words.every(w=>[g.title,g.genre,g.summary,g.keywords,g.id].join(' ').toLowerCase().includes(w)))
+ const result=games.filter(g=>(!saved||favs.has(g.id))&&(genre==='全部'||g.genre===genre)&&words.every(w=>[g.title,g.genre,g.summary,g.keywords,g.id,g.id.padStart(3,'0')].join(' ').toLowerCase().includes(w)))
  result.sort((a,b)=>$('select').selectedIndex?a.title.localeCompare(b.title,'zh-TW'):a.id-b.id)
  $('#hero').hidden=saved||genre!=='全部'||!!words[0]
  $('#home').setAttribute('aria-pressed',!saved)
