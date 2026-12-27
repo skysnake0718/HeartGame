@@ -1,6 +1,15 @@
 'use strict'
 const $=s=>document.querySelector(s),games=window.library
-const picks=games.filter(g=>g.feature).sort((a,b)=>a.feature-b.feature).slice(0,5)
+// Sample without replacement once per page load; keep the carousel stable until reload.
+function chooseFeatured(all,count=5){
+ const pool=all.slice()
+ for(let i=pool.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[pool[i],pool[j]]=[pool[j],pool[i]]
+ }
+ return pool.slice(0,Math.min(count,pool.length))
+}
+const picks=chooseFeatured(games)
 let slide=0,saved=false,genre='全部',limit=20,favs=new Set()
 const key='workshop.favorites.v1'
 try{favs=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
