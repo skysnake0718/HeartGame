@@ -337,7 +337,7 @@ function lobby(){
  }
  if(intro[5])pic(intro[5],135,143,64,64)
  else{dot(135,143,25,null,accent,3);at(135,143,-.5,()=>oval(0,0,41,12,null,accent,3))}
- txt(intro[0],195,144,25,accent,'left')
+ 
  txt(document.title.split('').join(' '),96,263,104,light,'left',900)
  box(103,350,77,6,accent,3);box(194,352,463,2,'#ffffff4a')
  for(let i=1;i<=4;i++)displayText(touchUI&&i>2?touchHelp[i-3]:intro[i],104,380+i*47+(i>2?25:0),touchUI?760:715,touchUI?32:27,i<3?light:'#f1f4f8')
