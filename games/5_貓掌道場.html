@@ -533,4 +533,9 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
---></html>
+--><style id="heartgame-nav-style">
+body{padding-top:calc(env(safe-area-inset-top) + 48px)!important}
+canvas{width:min(100vw,calc((100vh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*1.77777778))!important;width:min(100vw,calc((100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*1.77777778))!important;height:auto!important}
+#heartgame-return-bar{position:fixed;z-index:2147483646;top:env(safe-area-inset-top);left:env(safe-area-inset-left);right:env(safe-area-inset-right);height:48px;display:flex;align-items:center;padding:0 12px;box-sizing:border-box;background:#101321;border-bottom:1px solid #364359;font:600 14px system-ui,sans-serif}
+#heartgame-return{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#f5f8ff;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#heartgame-return:hover,#heartgame-return:focus-visible{background:#263b57;outline:2px solid #f6cf83;outline-offset:-2px}
+</style><nav id="heartgame-return-bar" aria-label="遊戲網站導覽"><a id="heartgame-return" href="../index.html">← 返回遊戲列表</a></nav></html>
