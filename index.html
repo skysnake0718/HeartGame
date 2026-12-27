@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta name="robots" content="noindex,nofollow">
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>五遊戲工坊｜遊戲大廳</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<script defer src="library.js"></script><script defer src="app.js"></script></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.7 12C-2 5 7 0 12 6c5-6 14 0 8.3 6Z"/></symbol>
+<symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="logo" href="index.html"><img src="logo.svg" width="45" alt="">五遊戲工坊</a>
+<nav><button id="home" aria-pressed="true"><svg><use href="#tiles"/></svg>遊戲大廳</button><button id="saved" aria-pressed="false"><svg><use href="#heart"/></svg>我的收藏</button></nav>
+<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜尋遊戲或關鍵字" aria-label="搜尋遊戲或關鍵字"></label>
+<button id="help" aria-label="遊玩說明">?</button>
+</div></header>
+<main class="wrap">
+<section id="hero" aria-label="工坊精選">
+<img id="banner" alt="">
+<div class="pitch"><strong><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M9 2Q10 12 19 13Q10 14 9 24Q8 14 0 13Q8 12 9 2M19 0Q19 5 24 5Q19 6 19 11Q18 6 13 5Q18 5 19 0"/></svg>工坊精選</strong>
+<h1></h1><p id="story"></p><div class="actions"><a id="launch"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3 21 12 5 21Z"/></svg>開始遊玩</a><button class="heart"><svg><use href="#heart"/></svg></button></div></div>
+<div class="pager"><span id="dots"></span><button id="prev" aria-label="上一款"><svg><use href="#arrow"/></svg></button><button id="next" aria-label="下一款"><svg><use href="#arrow"/></svg></button></div>
+</section>
+<section class="tools"><h2>遊戲庫</h2><output></output><div id="genres"></div>
+<select aria-label="排列順序"><option>依編號排序</option><option>依名稱排序</option></select></section>
+<div id="grid"></div><div id="empty" hidden><p></p><button>瀏覽所有遊戲</button></div>
+<button id="more" hidden>顯示更多遊戲</button>
+</main>
+<footer class="wrap"><span>五遊戲工坊</span><a href="credits.html">素材與授權</a></footer>
+<dialog><h2>遊玩說明</h2><p>選擇遊戲，等主畫面出現後點「開始遊戲」。用瀏覽器的上一頁回到大廳。</p><p>手機請橫放，用手指點選或滑動。電腦可用滑鼠，或依各款說明使用 W、A、S、D 和空白鍵。</p><p>音樂和音效預設靜音，可在遊戲的聲音設定分別開啟。愛心收藏儲存在目前的瀏覽器，若停用儲存空間，僅本頁有效。</p><form method="dialog"><button>知道了</button></form></dialog>
+</body></html>

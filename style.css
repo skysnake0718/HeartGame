@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#2a2b40;--purple:#b29aff}
+body{margin:0;color:#f8f8ff;background:radial-gradient(ellipse at 55% 0,#1c1c39,transparent 65%),#0d0e19;min-height:100vh;font:16px/1.55 system-ui,"Microsoft JhengHei",sans-serif}
+.wrap{width:min(92%,1380px);margin:auto}
+button,input,select{color:inherit;background:none;font:inherit;border:none;padding:0}
+button,a,select{cursor:pointer;transition:.2s}
+button,a,label,nav,.bar,.actions,.pager,#dots,.tools,#genres,strong,footer,h3{display:flex;align-items:center;gap:9px}
+[hidden]{display:none!important}
+a{text-decoration:none;color:inherit}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
+header{background:#10111eef;border-bottom:1px solid var(--line)}
+.bar{height:80px;gap:20px}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+nav{margin:0 auto 0 4%;height:100%;gap:30px}
+nav button{height:100%;color:#aaacc2;font-weight:bold;border-bottom:3px solid transparent;padding-top:3px}
+nav [aria-pressed=true]{color:var(--purple);border-color:#9576ff}
+label,select{background:#1a1b2c;border:1px solid #323449;border-radius:12px;padding:10px 15px;color:#9b9db7;font-size:14px}
+label:focus-within{border-color:var(--purple)}
+input{outline:none;width:clamp(145px,17vw,272px);color:white}
+input::placeholder{color:#a1a2b9}
+#help{border:2px solid #abaec5;color:#c1c4db;width:25px;height:25px;border-radius:50%;justify-content:center;font-weight:bold}
+#hero{margin-top:30px;position:relative;isolation:isolate;border-radius:26px;overflow:hidden;background:#141536;box-shadow:0 12px 36px #0002}
+#banner,#hero:after{position:absolute;height:100%;right:0;top:0;z-index:-2;width:72%;object-fit:cover;object-position:50% 47%}
+#hero:after{content:"";width:100%;background:linear-gradient(90deg,#181634 3%,#19173b 28%,#19173bcc 38%,transparent 65%),linear-gradient(0deg,#08082188,transparent 35%);z-index:-1;box-shadow:inset 0 0 0 1px #ffffff20;border-radius:inherit}
+.pitch{padding:clamp(34px,3.7vw,61px) 5%;width:53%}
+strong{font-size:15px;letter-spacing:3px;color:#c6adff}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,4.6vw,76px);letter-spacing:.05em;margin:10px 0 9px;line-height:1.3;font-weight:900}
+#story{color:#d8d8ee;min-height:3.1em;max-width:22em;font-size:clamp(16px,1.26vw,20px)}
+.actions{margin-top:24px;gap:13px}
+#launch,#more,#empty button,dialog button{background:linear-gradient(115deg,#7453ed,#9864ff);padding:13px 28px;font-size:17px;justify-content:center;border-radius:13px;font-weight:bold;box-shadow:0 6px 24px #6537ff44}
+.heart,.pager button{width:52px;height:52px;border-radius:14px;background:#ffffff12;justify-content:center;border:1px solid #fff4}
+.heart[aria-pressed=true] svg{fill:#ff7899;color:#ff7899}
+.pager{position:absolute;bottom:24px;right:28px}
+.pager button,.card button{background:#0a0c21a8;backdrop-filter:blur(8px);border-radius:50%;width:40px;height:40px}
+#prev svg{transform:rotate(180deg)}
+#dots{margin-right:12px;gap:6px}
+i,b{height:6px;width:6px;background:#fff7;border-radius:5px}b{width:22px;background:white}
+.tools{margin:38px 0 22px;gap:12px;flex-wrap:wrap}
+h2{font-size:26px}
+output{color:#b4b4d0;font-size:14px;white-space:nowrap}
+#genres{margin-left:18px;flex-wrap:wrap}
+#genres button{padding:7px 19px;border-radius:30px;background:#1d1e30;color:#bebed1;font-size:15px}
+#genres [aria-pressed=true]{background:#7752ea;color:white}
+select{margin-left:auto;color:#dedff1;padding:8px 12px}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#191a2a;position:relative;transition:.25s}
+.card a{display:block;height:100%;padding-bottom:20px}
+.card div{overflow:hidden;aspect-ratio:1.52}
+.card img{width:100%;height:100%;object-fit:cover;transition:.35s}
+.card button{position:absolute;right:10px;top:10px;width:35px;height:35px;border-color:#ffffff36}
+.card svg{width:18px}
+h3{margin:15px 15px 6px;justify-content:space-between;font-size:20px}
+h3 span{color:#7de4c6;background:#153c38;font-size:12px;border-radius:7px;padding:3px 8px;font-weight:600}
+[data-kind=技巧]{color:#ffcc8a;background:#422e24}
+[data-kind=策略]{color:#ffabb7;background:#432637}
+[data-kind=射擊]{color:#bbb1ff;background:#312958}
+.card p{font-size:14px;color:#bdbfd2;margin:0 15px}
+footer.wrap{margin-top:55px;border-top:1px solid var(--line);padding:24px 0;color:#9d9fb8;font-size:14px;justify-content:space-between}
+dialog{background:#1c1d31;color:white;border:1px solid #494864;padding:30px;border-radius:22px;width:min(92%,460px)}
+dialog::backdrop{background:#060817bf}
+dialog p,#empty p{margin:16px 0;color:#d3d5ea}
+#empty{text-align:center;padding:36px 0}
+#empty button,#more{margin:22px auto}
+@media(hover:hover){button:hover,a:hover,#genres button:hover{filter:brightness(1.3)}.card:hover{transform:translateY(-5px);border-color:#9385f9}.card:hover img{transform:scale(1.05)}}
+:focus-visible,.card:focus-within{outline:3px solid #98dbff;outline-offset:2px}
+@media(max-width:1100px){#grid{grid-template-columns:repeat(3,1fr)}nav{margin-left:0;gap:16px}.bar{gap:13px}#genres button{padding:7px 13px}}
+@media(max-width:880px){.bar{flex-wrap:wrap;height:auto;padding-top:13px;gap:8px 15px}nav{order:4;width:100%;height:48px;gap:30px}label{margin-left:auto}#genres{order:3;width:100%;margin:0}.pitch{width:60%}#grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.wrap{width:92%}.logo{font-size:18px}.logo img{width:35px}.bar{gap:7px;padding-bottom:10px}label{order:4;width:100%;padding:7px 12px}input{width:100%;font-size:16px}#help{margin-left:auto}nav{height:41px;font-size:14px}
+#hero{margin-top:16px;border-radius:20px}#banner{width:100%;height:auto;aspect-ratio:16/9}
+#hero:after{background:linear-gradient(transparent 25%,#161631 54%)}
+.pitch{width:100%;padding:34vw 5% 20px}strong{font-size:13px;color:white;text-shadow:0 1px 6px black}h1{font-size:35px;margin:4px 0}#story{font-size:14px;max-width:none}
+.pager{bottom:20px;right:5%;gap:5px}#dots{display:none}.actions{margin-top:16px;gap:6px}#launch{padding:0 15px;height:42px;font-size:15px}.heart{width:42px;height:42px}
+.tools{margin:22px 0 15px;gap:10px}h2{font-size:22px}#genres{gap:5px}#genres button{padding:7px 0;flex:auto;justify-content:center;font-size:14px}select{padding:6px}
+#grid{gap:12px}.card{border-radius:13px}.card button{top:5px;right:5px}h3{margin:11px 9px 4px;font-size:16px;gap:2px;flex-wrap:wrap}h3 span{padding:2px 5px}.card p{margin:0 9px;font-size:13px}.card a{padding-bottom:13px}}
+@media(max-width:360px){#grid{gap:8px}h3{font-size:15px}#launch{padding:0 10px}}
+
