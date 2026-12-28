@@ -103,5 +103,55 @@ window.library=[
   "title": "雲端築塔",
   "url": "games/10_雲端築塔.html",
   "cover": "art/10.webp"
+ },
+ {
+  "genre": "平台冒險",
+  "summary": "跨越二十條島鏈，收齊金幣再碰綠旗。",
+  "story": "踩怪可反彈。當心風向、薄冰與限時踏板。",
+  "keywords": "露芽跳島 平台冒險",
+  "id": "11",
+  "title": "露芽跳島",
+  "url": "games/11_露芽跳島.html",
+  "cover": "art/11.webp"
+ },
+ {
+  "genre": "餐飲經營",
+  "summary": "經營十站餐車，在打烊前完成訂單。",
+  "story": "ＡＤ 換單，ＷＳ 選餐，空白鍵加入或出餐。",
+  "keywords": "暖食快車 餐飲經營",
+  "id": "12",
+  "title": "暖食快車",
+  "url": "games/12_暖食快車.html",
+  "cover": "art/12.webp"
+ },
+ {
+  "genre": "消除策略",
+  "summary": "探勘二十座深井，將金幣送到井底。",
+  "story": "ＷＡＳＤ 移動指標，空白鍵採礦。",
+  "keywords": "晶礦深井 消除策略",
+  "id": "13",
+  "title": "晶礦深井",
+  "url": "games/13_晶礦深井.html",
+  "cover": "art/13.webp"
+ },
+ {
+  "genre": "戰術塔防",
+  "summary": "守住五十座前哨，擊退各路突襲。",
+  "story": "ＷＡＳＤ 選基地，空白鍵建塔或升級。",
+  "keywords": "赤沙防線 戰術塔防",
+  "id": "14",
+  "title": "赤沙防線",
+  "url": "games/14_赤沙防線.html",
+  "cover": "art/14.webp"
+ },
+ {
+  "genre": "記憶配對",
+  "summary": "穿越十座林區，在次數內配對所有動物。",
+  "story": "ＷＡＳＤ 移動指標，空白鍵翻牌。",
+  "keywords": "森林尋伴 記憶配對",
+  "id": "15",
+  "title": "森林尋伴",
+  "url": "games/15_森林尋伴.html",
+  "cover": "art/15.webp"
  }
 ];
