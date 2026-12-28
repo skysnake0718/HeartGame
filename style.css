@@ -76,3 +76,12 @@ dialog p,#empty p{margin:16px 0;color:#d3d5ea}
 #grid{gap:12px}.card{border-radius:13px}.card button{top:5px;right:5px}h3{margin:11px 9px 4px;font-size:16px;gap:2px;flex-wrap:wrap}h3 span{padding:2px 5px}.card p{margin:0 9px;font-size:13px}.card a{padding-bottom:13px}}
 @media(max-width:360px){#grid{gap:8px}h3{font-size:15px}#launch{padding:0 10px}}
 
+
+
+.hg-pages{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.hg-pages-bottom{margin:24px 0 0}
+.hg-pages button{min-width:44px;min-height:44px;padding:7px 14px;border:1px solid #393b52;border-radius:12px;background:#1d1e30;color:#d8d8ee;display:flex;align-items:center;justify-content:center;font-weight:700}
+.hg-pages button[aria-current="page"]{border-color:#a78bff;background:#7752ea;color:white}
+.hg-pages button:disabled{opacity:.38;cursor:default;filter:none}
+.hg-pages .page-range{color:#b4b4d0;font-size:14px;margin-right:10px;white-space:nowrap}
+@media(max-width:650px){.hg-pages{gap:6px}.hg-pages button{padding:7px 9px}.hg-pages .page-range{width:100%;text-align:center;margin:0}}
