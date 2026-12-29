@@ -136,8 +136,8 @@ function button(t,x,y,w,h,cmd,lit=false,size=32){
 function pad(t,x,k,w=150){button(t,x,752,w,122,k,down(k),38)}
 function down(k){return !!keys[k]||[...pointers.values()].includes(k)}
 function clear(){keys={};pointers.clear();if(typeof cancelInput==='function')cancelInput()}
-function start(){won=false;clear();audio();state='play';elapsed=0;stars=[];shake=0;seq=-1;init();sound(3)}
-function end(ok,detail){if(state!=='play')return;won=ok;if(ok)starsWon.add(level);result=detail;state='end';clear();sound(ok?4:5)}
+function start(){if(!canEnter(level))return;won=false;clear();audio();state='play';elapsed=0;stars=[];shake=0;seq=-1;init();sound(3)}
+function end(ok,detail){if(state!=='play')return;won=ok;if(ok)saveClear(level);result=detail;state='end';clear();sound(ok?4:5)}
 function press(k){
  if(typeof k==='function'){sound();k();draw();return}
  if(state==='play'&&k){action(k);draw()}
@@ -190,7 +190,7 @@ function draw(){
  txt(state==='pause'?'休息一下':won?(level+1===total?'全程通關':'第 '+(level+1)+' 關完成'):'挑戰未成',800,304,72,won||state==='pause'?A:'#ff927d')
  txt(state==='pause'?info[2]:result,800,430,34)
  button('主畫面',417,536,222,100,()=>state='title')
- button(state==='end'&&won&&level+1<total?'下一關':'重新開始',666,536,268,100,()=>{if(state==='end'&&won)level=(level+1)%total;start()},true)
+ button(state==='end'&&won&&level+1<total?'下一關':'重新開始',666,536,268,100,()=>{if(state==='end'&&won&&level+1<total)level++;start()},true)
  if(state==='pause')button('繼續',958,536,220,100,()=>state='play')
  else button('選擇關卡',958,536,220,100,()=>{page=floor(level/10);state='map'})
  }
@@ -222,7 +222,23 @@ function heads(a,b,frac){
  txt(info[0],44,47,35,A,'left',900);txt('第 '+(level+1)+' / '+total+' 關',342,47,30)
  txt(a,788,47,34);txt(b,1250,47,32,gold);meter(501,80,565,frac,A,10)
 }
-let page=0,starsWon=new Set()
+let page=0,starsWon=new Set(),stageKey='heartgame.'+String(N).padStart(3,'0')+'.completed.v1'
+function loadClear(){
+ try{
+ let v=Number(localStorage.getItem(stageKey))
+ if(Number.isInteger(v)&&v>0&&v<=total)for(let j=0;j<v;j++)starsWon.add(j)
+ }catch{}
+}
+loadClear()
+window.addEventListener('storage',e=>{if(e.key===stageKey){loadClear();if(state==='map')draw()}})
+function canEnter(j){return Number.isInteger(j)&&j>=0&&j<total&&j<=starsWon.size}
+function saveClear(j){
+ loadClear()
+ if(!canEnter(j))return
+ starsWon.add(j)
+ try{localStorage.setItem(stageKey,String(starsWon.size))}catch{}
+}
+
 function atlas(){
  preview();box(0,0,W,H,'#06132bdd')
  let chapter=chapters[page]
@@ -232,13 +248,18 @@ function atlas(){
  for(let k=0;k<10;k++){
  let j=10*page+k,x=181+k%5*251,y=321+floor(k/5)*165
  let ok=starsWon.has(j)
- button('第 '+(j+1)+' 關',x,y,228,135,()=>{level=j;start()},level===j,35)
+ if(canEnter(j))button('第 '+(j+1)+' 關',x,y,228,135,()=>{if(canEnter(j)){level=j;start()}},level===j,35)
+ else{
+ box(x,y,228,135,'#101e30c9',17,'#9eacbc5a',2)
+ txt('第 '+(j+1)+' 關',x+114,y+46,31,'#a4b6c8')
+ txt('尚未解鎖',x+114,y+93,23,'#90a0b4')
+ }
  if(ok){box(x+25,y+107,178,7,gold,4);glow(x+114,y+113,42,'#ffc54162')}
  }
  if(page)button('‹ 上一區',185,731,252,105,()=>page--)
  if(page+1<total/10)button('下一區 ›',1162,731,252,105,()=>page++)
  button('返回',670,733,260,99,()=>state='title')
- txt('本次已完成 '+starsWon.size+' / '+total,800,873,24)
+ txt('已通關 '+starsWon.size+' / '+total,800,873,24)
 }
 function ribbon(s,x=800,y=136){
  let w=c.measureText(s).width
