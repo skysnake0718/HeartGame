@@ -85,3 +85,27 @@ dialog p,#empty p{margin:16px 0;color:#d3d5ea}
 .hg-pages button:disabled{opacity:.38;cursor:default;filter:none}
 .hg-pages .page-range{color:#b4b4d0;font-size:14px;margin-right:10px;white-space:nowrap}
 @media(max-width:650px){.hg-pages{gap:6px}.hg-pages button{padding:7px 9px}.hg-pages .page-range{width:100%;text-align:center;margin:0}}
+
+header nav{gap:clamp(10px,1.5vw,25px);margin-left:0}
+header nav button{white-space:nowrap}
+header nav .moveSave{height:42px;min-width:94px;justify-content:center;border:1px solid #55477c;border-radius:13px;color:#dfd4ff;background:#28213f;padding:0 12px;font-size:15px;gap:6px}
+.moveSave svg{width:17px;height:17px;color:#c5a8ff}
+#transfer{background:linear-gradient(145deg,#24213e,#151624);border:1px solid #544779;border-radius:22px;color:#faf9ff;width:min(560px,94vw);max-height:90vh;max-height:90dvh;padding:0;box-shadow:0 22px 80px #0009}
+#transfer::backdrop{background:#050513bb}
+#transfer h2{font-size:22px;margin:0}
+#transfer .top,#transferActions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#201e35;padding:14px 20px;position:sticky;top:0;z-index:2}
+#transferActions{top:auto;bottom:0;justify-content:flex-end}
+#transferActions:empty{display:none}
+#transfer button{background:#413960;border-radius:12px;padding:9px 14px;min-height:44px;font-weight:bold;font-size:15px}
+#transferActions button:first-child{background:#8158e8}
+#summary{padding:8px 20px 16px;color:#e4e1f8;overflow-wrap:anywhere}
+#summary small{color:#bfb8df}
+#summary table{font-size:14px;border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+#summary td,#summary th{border-bottom:1px solid #ffffff20;padding:7px 2px}
+#summary td:first-child,#summary th:first-child{text-align:left}
+#summary td:last-child{color:#b1f3ce}
+@media(max-width:1190px){header .bar{flex-wrap:wrap;height:auto;padding-top:12px;gap:10px}header nav{order:5;justify-content:center;width:100%;height:auto;gap:8px 20px;flex-wrap:wrap;padding-bottom:6px}header nav button{height:44px}header label{margin-left:auto}}
+@media(max-width:540px){header nav{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px}header nav button{justify-content:center}#transferActions{padding:9px}#transferActions button{flex:auto;justify-content:center;font-size:14px}#summary{padding:4px 12px}}
+header button,header a{transition-property:filter,color,background-color,border-color}
+@media(max-height:440px){#transfer{max-height:96vh;max-height:96dvh}#transfer .top,#transferActions{padding:5px 12px}#transfer h2{font-size:18px}#transferActions{position:static}}
+
