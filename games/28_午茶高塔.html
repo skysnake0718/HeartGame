@@ -595,7 +595,18 @@ html[data-narrow] #heartgame-return-bar{flex-wrap:wrap!important;justify-content
 #hg-turn svg{width:88px;max-height:14vh}
 @media(max-height:420px){#hg-turn{gap:6px;padding:6px;font-size:14px}#hg-turn svg{display:none}}
 </style>
-<div id="hg-insets" aria-hidden="true"></div>
+<style>#hg-screen{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;color:#fff;border-radius:12px;border:1px solid #90b2db;background:linear-gradient(#335177,#1c3152);font:700 17px/1.1 system-ui,sans-serif;touch-action:manipulation;white-space:nowrap;cursor:pointer}
+#hg-screen:before{content:"";width:16px;height:16px;background:linear-gradient(currentColor,currentColor) 0 0/6px 2px,linear-gradient(currentColor,currentColor) 100% 0/6px 2px,linear-gradient(currentColor,currentColor) 0 100%/6px 2px,linear-gradient(currentColor,currentColor) 100% 100%/6px 2px,linear-gradient(currentColor,currentColor) 0 0/2px 6px,linear-gradient(currentColor,currentColor) 100% 0/2px 6px,linear-gradient(currentColor,currentColor) 0 100%/2px 6px,linear-gradient(currentColor,currentColor) 100% 100%/2px 6px;background-repeat:no-repeat}
+#hg-screen:active{background:#456797}
+#hg-limit{position:fixed;z-index:2147483645;box-sizing:border-box;padding:4px 9px;background:#182238;color:#ffebbc;font:600 14px/1.35 system-ui;text-align:center;overflow:auto;align-content:center}
+html[data-narrow] #hg-screen{font-size:15px;padding:0 7px}
+html[data-narrow] #heartgame-return-bar{flex-wrap:nowrap!important;justify-content:space-evenly}
+html:not([data-hg-rail]) #heartgame-return{min-height:41px}
+html[data-hg-rail] #heartgame-return-bar{flex-direction:column;justify-content:space-between;padding:4px!important;border:0}
+html[data-hg-rail] #heartgame-return,html[data-hg-rail] #hg-screen{writing-mode:vertical-rl;min-width:42px;width:42px;height:48%;min-height:0;max-height:156px;font:700 16px/1.1 system-ui;padding:0;gap:4px;box-sizing:border-box}
+@media(max-width:310px){html[data-narrow] #heartgame-return{min-width:0;padding:0 4px;font-size:14px}#hg-screen:before{display:none}}
+
+</style><div id="hg-insets" aria-hidden="true"></div>
 <aside id="hg-turn" hidden aria-label="橫向遊玩提示">
 <svg viewBox="0 0 104 86" fill="none" stroke="#ffda8c" stroke-width="4" stroke-linecap="round"><path d="M18 31 Q26 4 70 12 L60 3 M70 12 L59 21"/><rect x="7" y="37" width="90" height="44" rx="8"/><path d="M87 54v10"/></svg>
 <strong>請將手機橫放</strong><span>若已橫放仍看到提示，請關閉旋轉鎖定，或直接用目前畫面繼續。</span>
@@ -610,6 +621,61 @@ function rect(el,x,y,w,h){
  let px=value+'px'
  if(el.style.getPropertyValue(key)!==px)el.style.setProperty(key,px,'important')
  }}
+const toggle=document.createElement('button'),msg=document.createElement('div')
+toggle.type='button';toggle.id='hg-screen';msg.id='hg-limit';msg.hidden=true;msg.setAttribute('role','status')
+bar.append(toggle);document.body.append(msg)
+let fallback=false,notifyTimer,attempt=0,pending=0
+const native=()=>!!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitIsFullScreen)
+function say(s){
+ clearTimeout(notifyTimer);msg.hidden=!s;msg.textContent=s
+ if(s)notifyTimer=setTimeout(()=>{msg.hidden=true;refresh()},5800)
+}
+function status(){
+ ++attempt;clearTimeout(pending);fallback=false;say('');refresh()
+}
+function denied(){
+ if(native())return
+ ++attempt;clearTimeout(pending);fallback=true
+ say('瀏覽器不支援或拒絕全螢幕，已用最大視窗。系統列可能保留，可改用支援的瀏覽器。');refresh()
+}
+for(const n of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,status)
+for(const n of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(n,denied)
+toggle.onclick=()=>{
+ toggle.blur()
+ if(fallback&&!native()){status();return}
+ const exiting=native(),task=++attempt
+ const fn=exiting?(document.exitFullscreen||document.webkitExitFullscreen):(root.requestFullscreen||root.webkitRequestFullscreen)
+ function failed(){
+  if(task!==attempt)return
+  if(!exiting){if(native())status();else denied()}
+  else if(native()){say('請用系統返回或 Esc 退出全螢幕。');refresh()}else status()
+ }
+ clearTimeout(pending)
+ if(!fn)return failed()
+ pending=setTimeout(failed,2200)
+ try{
+  const p=fn.call(exiting?document:root)
+  Promise.resolve(p).then(()=>{if(task===attempt&&native()!==exiting)status()},failed)
+ }catch{failed()}
+}
+function layout(x,y,w,h,short){
+ const full=native(),large=full||fallback
+ toggle.textContent=full?'退出全螢幕':fallback?'還原視窗':'全螢幕'
+ toggle.setAttribute('aria-pressed',String(large))
+ const gap=msg.hidden?0:w<490?76:48
+ if(gap)rect(msg,x,y,w,gap)
+ y+=gap;h=Math.max(1,h-gap)
+ const bh=short||large?48:64,rw=50
+ const across=Math.min(w,Math.max(1,h-bh)*16/9),side=Math.min(w-rw,h*16/9)
+ const rail=large&&side>across&&h>=228&&w>h
+ root.toggleAttribute('data-hg-rail',rail)
+ rect(bar,x,y,rail?rw:w,rail?h:bh)
+ if(rail){x+=rw;w-=rw}else{y+=bh;h=Math.max(1,h-bh)}
+ const cw=Math.min(w,h*16/9),ch=cw*9/16
+ rect(screenBox,x+(w-cw)/2,y+(h-ch)/2,cw,ch);rect(hint,x,y,w,h)
+}
+
+
 function fit(){
  const inset=getComputedStyle(safe),num=k=>Math.max(0,parseFloat(inset['padding'+k])||0)
  const width=vv?.width||innerWidth||root.clientWidth,height=vv?.height||innerHeight||root.clientHeight
@@ -618,10 +684,7 @@ function fit(){
  const w=Math.max(1,width-l-num('Right')),h=Math.max(1,height-t-num('Bottom'))
  const narrow=w<504,short=narrow||h<580
  root.toggleAttribute('data-narrow',narrow);root.toggleAttribute('data-short',short)
- const bh=short?48:64
- const avail=Math.max(1,h-bh),cw=Math.min(w,avail*16/9),ch=cw*9/16
- rect(bar,x,y,w,bh);rect(screenBox,x+(w-cw)/2,y+bh+(avail-ch)/2,cw,ch)
- rect(hint,x,y+bh,w,avail)
+ layout(x,y,w,h,short)
  const upright=height>width&&(coarse.matches||navigator.maxTouchPoints>0)
  if(!upright)bypass=false
  const blocked=upright&&!bypass
